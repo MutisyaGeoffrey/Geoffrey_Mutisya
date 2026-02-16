@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git & GitHub Workflow: From Basics to Collaboration - Geoffrey Mutisya</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../assets/blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">GM</div>
+                <span>Geoffrey Mutisya</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blog-container">
+        <a href="index.html" class="back-to-blog">← Back to Blog</a>
+        
+        <article>
+            <div class="blog-meta">
+                <span>📅 November 2025</span>
+                <span>📖 8 min read</span>
+            </div>
+            
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Git & GitHub Workflow: From Basics to Collaboration
+            </h1>
+            
+            <div class="blog-tags" style="margin-bottom: 2rem;">
+                <span class="blog-tag">Git</span>
+                <span class="blog-tag">GitHub</span>
+                <span class="blog-tag">Version Control</span>
+                <span class="blog-tag">DevOps</span>
+                <span class="blog-tag">Boot.dev</span>
+            </div>
+            
+            <div class="post-content">
+                <p>Version control is non-negotiable in modern software development. As a Boot.dev certified Git professional, I use these commands daily. This guide will take you from absolute beginner to confident Git user, covering everything from basic commits to collaborative workflows.</p>
+
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0; background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(139,92,246,0.1));">
+                    <h3 style="color: var(--text-primary); margin-bottom: 0.5rem;">🎯 What You'll Learn</h3>
+                    <ul style="color: var(--text-secondary);">
+                        <li>Git basics: init, add, commit, push, pull</li>
+                        <li>Branching strategies and workflows</li>
+                        <li>Collaborating with teams on GitHub</li>
+                        <li>Resolving merge conflicts</li>
+                        <li>Pull requests and code review</li>
+                        <li>GitHub Actions for CI/CD</li>
+                    </ul>
+                </div>
+
+                <h2>Part 1: Git Basics - Your First Repository</h2>
+
+                <h3>What is Git?</h3>
+                <p>Git is a distributed version control system that tracks changes in your code. Think of it as a time machine for your projects - you can go back to any point in history, experiment without fear, and collaborate seamlessly with others.</p>
+
+                <h3>Initial Setup</h3>
+                <p>First, configure Git with your identity (do this once):</p>
+
+                <pre><code># Set your username and email (matches your GitHub account)
+git config --global user.name "Geoffrey Mutisya"
+git config --global user.email "geoffrey.mutisya@email.com"
+
+# Set default branch name (optional but recommended)
+git config --global init.defaultBranch main
+
+# Check your configuration
+git config --list
+
+# Get help anytime
+git --help
+git &lt;command&gt; --help  # e.g., git commit --help</code></pre>
+
+                <h3>Creating Your First Repository</h3>
+
+                <pre><code># Method 1: Start from scratch
+mkdir my-project
+cd my-project
+git init  # Initializes empty Git repository
+
+# Method 2: Clone an existing repository
+git clone https://github.com/MutisyaGeoffrey/my-project.git
+cd my-project</code></pre>
+
+                <h3>The Basic Workflow</h3>
+
+                <pre><code># Check repository status (use this constantly!)
+git status
+
+# Add files to staging area
+git add index.html           # Add specific file
+git add .                    # Add all files in current directory
+git add src/*.js             # Add all JS files in src folder
+
+# Commit changes with message
+git commit -m "Add initial homepage structure"
+
+# View commit history
+git log                      # Full history
+git log --oneline            # Compact view
+git log --graph --oneline    # Visual branch structure</code></pre>
+
+                <div class="skill-category" style="padding: 1rem; margin: 1rem 0;">
+                    <h4 style="color: var(--text-primary);">📝 Writing Good Commit Messages</h4>
+                    <p style="color: var(--text-secondary);">Follow the conventional commits format:</p>
+                    <pre><code>feat: add user authentication
+fix: resolve login button not working
+docs: update README with setup instructions
+style: format code with prettier
+refactor: simplify validation logic
+test: add unit tests for auth module
+chore: update dependencies</code></pre>
+                </div>
+
+                <h2>Part 2: Branching - The Superpower of Git</h2>
+
+                <h3>Why Branch?</h3>
+                <p>Branches allow you to work on features independently without affecting the main codebase. In my ALX projects, we used this workflow extensively.</p>
+
+                <pre><code># List branches
+git branch                    # Local branches
+git branch -r                 # Remote branches
+git branch -a                 # All branches
+
+# Create and switch branches
+git branch feature-auth       # Create branch
+git checkout feature-auth     # Switch to branch
+# OR do both in one command:
+git checkout -b feature-auth
+
+# Push branch to remote
+git push -u origin feature-auth
+
+# Delete branch (after merging)
+git branch -d feature-auth    # Local
+git push origin --delete feature-auth  # Remote</code></pre>
+
+                <h3>Branching Strategies</h3>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: #6366f1;">🌿 GitHub Flow</h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.9rem;">
+                            <li><code>main</code> - always deployable</li>
+                            <li><code>feature/*</code> - new features</li>
+                            <li><code>bugfix/*</code> - bug fixes</li>
+                            <li>Simple, works for most teams</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: #10b981;">🌳 Git Flow</h4>
+                        <ul style="color: var(--text-secondary); font-size: 0.9rem;">
+                            <li><code>main</code> - production releases</li>
+                            <li><code>develop</code> - integration branch</li>
+                            <li><code>feature/*</code> - from develop</li>
+                            <li><code>release/*</code> - preparation</li>
+                            <li><code>hotfix/*</code> - urgent fixes</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h2>Part 3: Collaborating with GitHub</h2>
+
+                <h3>Connecting Local to Remote</h3>
+
+                <pre><code># Add remote repository
+git remote add origin https://github.com/MutisyaGeoffrey/project.git
+
+# View remotes
+git remote -v
+
+# Push to remote
+git push origin main
+
+# Pull latest changes
+git pull origin main
+
+# Fetch without merging
+git fetch origin</code></pre>
+
+                <h3>The Pull Request Workflow</h3>
+
+                <ol style="color: var(--text-secondary); margin-left: 1.5rem;">
+                    <li>Create a feature branch</li>
+                    <li>Make changes and commit</li>
+                    <li>Push branch to GitHub</li>
+                    <li>Open Pull Request (PR)</li>
+                    <li>Review and discuss</li>
+                    <li>Merge PR</li>
+                    <li>Delete branch</li>
+                </ol>
+
+                <pre><code># Complete PR workflow example
+git checkout main
+git pull origin main
+git checkout -b feature-add-dashboard
+
+# Make changes...
+git add .
+git commit -m "feat: add dashboard with charts"
+git push -u origin feature-add-dashboard
+
+# Now open PR on GitHub.com</code></pre>
+
+                <h2>Part 4: Advanced Git Operations</h2>
+
+                <h3>Merging Strategies</h3>
+
+                <pre><code># Merge (creates merge commit)
+git checkout main
+git merge feature-auth
+
+# Rebase (linear history)
+git checkout feature-auth
+git rebase main
+
+# Squash commits (clean history)
+git rebase -i HEAD~3  # Interactive rebase last 3 commits</code></pre>
+
+                <h3>Handling Merge Conflicts</h3>
+
+                <p>Conflicts happen when two branches modify the same lines. Here's how to resolve:</p>
+
+                <pre><code># When you get conflict message:
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+console.log("Main branch version");
+=======
+console.log("Feature branch version");
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature
+
+# Edit file to resolve:
+console.log("Final resolved version");
+
+# After resolving:
+git add resolved-file.js
+git commit -m "merge: resolve conflict in app.js"</code></pre>
+
+                <h3>Stashing - Temporarily Save Changes</h3>
+
+                <pre><code># Save uncommitted changes
+git stash save "WIP: dashboard layout"
+
+# List stashes
+git stash list
+
+# Apply stash (keeps it)
+git stash apply
+
+# Apply and remove stash
+git stash pop
+
+# Drop specific stash
+git stash drop stash@{2}</code></pre>
+
+                <h3>Undoing Changes</h3>
+
+                <pre><code># Unstage file (keep changes)
+git reset HEAD file.txt
+
+# Discard changes in working directory
+git checkout -- file.txt
+
+# Amend last commit (fix message or add forgotten files)
+git commit --amend -m "Better commit message"
+
+# Revert commit (creates new commit)
+git revert HEAD
+
+# Reset to previous commit (careful!)
+git reset --hard HEAD~1  # Destructive!
+git reset --soft HEAD~1  # Keep changes staged</code></pre>
+
+                <h2>Part 5: GitHub Features for Teams</h2>
+
+                <h3>Protected Branches</h3>
+                <p>In repository Settings > Branches, you can require:</p>
+                <ul style="color: var(--text-secondary);">
+                    <li>Pull request reviews before merging</li>
+                    <li>Status checks to pass (CI/CD)</li>
+                    <li>Linear history (no merge commits)</li>
+                    <li>Signed commits</li>
+                </ul>
+
+                <h3>GitHub Actions - CI/CD</h3>
+
+                <pre><code># .github/workflows/ci.yml
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+      - run: npm ci
+      - run: npm test
+      - run: npm run build</code></pre>
+
+                <h3>Code Review Best Practices</h3>
+
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h4 style="color: var(--text-primary);">For Authors:</h4>
+                    <ul style="color: var(--text-secondary);">
+                        <li>Keep PRs small (under 400 lines)</li>
+                        <li>Write clear descriptions</li>
+                        <li>Link to issues</li>
+                        <li>Respond to comments promptly</li>
+                    </ul>
+                </div>
+
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h4 style="color: var(--text-primary);">For Reviewers:</h4>
+                    <ul style="color: var(--text-secondary);">
+                        <li>Be constructive, not critical</li>
+                        <li>Explain your reasoning</li>
+                        <li>Focus on code, not the person</li>
+                        <li>Approve or request changes clearly</li>
+                    </ul>
+                </div>
+
+                <h2>Part 6: Git Configuration Tips</h2>
+
+                <h3>Useful Aliases</h3>
+
+                <pre><code>git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.ci commit
+git config --global alias.st status
+git config --global alias.unstage 'reset HEAD --'
+git config --global alias.last 'log -1 HEAD'
+git config --global alias.graph 'log --graph --oneline --all'
+
+# Now use:
+git co  # instead of git checkout
+git st  # instead of git status
+git graph  # beautiful commit history</code></pre>
+
+                <h3>Global Gitignore</h3>
+
+                <pre><code># Create global gitignore
+echo ".DS_Store" >> ~/.gitignore_global
+echo "*.log" >> ~/.gitignore_global
+echo ".idea/" >> ~/.gitignore_global
+
+# Configure Git to use it
+git config --global core.excludesfile ~/.gitignore_global</code></pre>
+
+                <h2>Part 7: Real-World Workflow Example</h2>
+
+                <p>Here's how I use Git in my projects at Tech Solutions Inc.:</p>
+
+                <pre><code># Start new feature
+git checkout main
+git pull origin main
+git checkout -b feature/user-profiles
+
+# Develop feature with multiple commits
+git add .
+git commit -m "feat: add user profile schema"
+git add .
+git commit -m "feat: implement profile API endpoints" 
+git add .
+git commit -m "feat: create profile UI components"
+
+# Keep branch updated with main
+git fetch origin
+git rebase origin/main
+
+# Push and create PR
+git push -u origin feature/user-profiles
+
+# After PR approval and merge
+git checkout main
+git pull origin main
+git branch -d feature/user-profiles</code></pre>
+
+                <h2>Common Git Mistakes and Solutions</h2>
+
+                <div class="skill-category" style="padding: 1rem; margin: 1rem 0;">
+                    <h4 style="color: #ef4444;">❌ Committed to wrong branch</h4>
+                    <pre><code># Move last commit to new branch
+git branch new-branch
+git reset HEAD~1 --hard
+git checkout new-branch</code></pre>
+                </div>
+
+                <div class="skill-category" style="padding: 1rem; margin: 1rem 0;">
+                    <h4 style="color: #ef4444;">❌ Forgot to add file to commit</h4>
+                    <pre><code>git add forgotten-file.js
+git commit --amend --no-edit</code></pre>
+                </div>
+
+                <div class="skill-category" style="padding: 1rem; margin: 1rem 0;">
+                    <h4 style="color: #ef4444;">❌ Accidentally committed sensitive data</h4>
+                    <pre><code># Remove file from Git but keep locally
+git rm --cached secrets.txt
+echo "secrets.txt" >> .gitignore
+git add .gitignore
+git commit -m "chore: remove secrets from repo"</code></pre>
+                </div>
+
+                <h2>Git Cheat Sheet - Quick Reference</h2>
+
+                <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; margin: 1.5rem 0;">
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: var(--text-primary);">Setup</h4>
+                        <pre style="font-size: 0.8rem;">git config --global user.name "Name"
+git config --global user.email "email"
+git config --global core.editor "code"</pre>
+                    </div>
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: var(--text-primary);">Create</h4>
+                        <pre style="font-size: 0.8rem;">git init
+git clone &lt;url&gt;</pre>
+                    </div>
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: var(--text-primary);">Local Changes</h4>
+                        <pre style="font-size: 0.8rem;">git status
+git add &lt;file&gt;
+git commit -m "message"</pre>
+                    </div>
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: var(--text-primary);">Branch</h4>
+                        <pre style="font-size: 0.8rem;">git branch
+git checkout -b &lt;name&gt;
+git merge &lt;branch&gt;</pre>
+                    </div>
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: var(--text-primary);">Update</h4>
+                        <pre style="font-size: 0.8rem;">git fetch
+git pull
+git push</pre>
+                    </div>
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: var(--text-primary);">History</h4>
+                        <pre style="font-size: 0.8rem;">git log --oneline
+git diff
+git blame &lt;file&gt;</pre>
+                    </div>
+                </div>
+
+                <h2>Practice Exercises</h2>
+
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h3 style="color: var(--text-primary);">Exercise 1: Your First Repository</h3>
+                    <ol style="color: var(--text-secondary);">
+                        <li>Create a new directory called "git-practice"</li>
+                        <li>Initialize git repository</li>
+                        <li>Create index.html with basic HTML</li>
+                        <li>Stage and commit the file</li>
+                        <li>Check git log to see your commit</li>
+                    </ol>
+                </div>
+
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h3 style="color: var(--text-primary);">Exercise 2: Branching</h3>
+                    <ol style="color: var(--text-secondary);">
+                        <li>Create branch "feature-styles"</li>
+                        <li>Add CSS file and link it</li>
+                        <li>Commit changes</li>
+                        <li>Switch back to main</li>
+                        <li>Merge feature branch</li>
+                    </ol>
+                </div>
+
+                <h2>Resources for Further Learning</h2>
+
+                <ul style="color: var(--text-secondary);">
+                    <li><strong>Git Documentation:</strong> git-scm.com/doc</li>
+                    <li><strong>GitHub Skills:</strong> skills.github.com (free courses)</li>
+                    <li><strong>Oh My Git!:</strong> Game to learn Git (ohmygit.org)</li>
+                    <li><strong>Learn Git Branching:</strong> learngitbranching.js.org</li>
+                    <li><strong>Boot.dev Git Course:</strong> boot.dev/courses/git</li>
+                </ul>
+
+                <h2>Conclusion</h2>
+
+                <p>Git is a powerful tool that becomes intuitive with practice. Start with basic commands, gradually incorporate branching, and soon you'll be handling complex collaborative workflows with confidence. Remember: every expert was once a beginner who kept practicing!</p>
+
+                <p>As a Boot.dev certified Git professional, I use these commands daily in my projects at Tech Solutions Inc. and ALX. The investment in learning Git pays off exponentially in your development career.</p>
+
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0; text-align: center;">
+                    <h3 style="color: var(--text-primary);">🚀 Quick Challenge</h3>
+                    <p style="color: var(--text-secondary);">Try to make your first pull request on an open-source project this week! Start with documentation fixes - they're a great way to learn the workflow.</p>
+                </div>
+
+                <p>Happy coding! Remember: <code>git commit -m "feat: make awesome things"</code> 🎉</p>
+            </div>
+        </article>
+    </div>
+
+    <script src="../scripts/main.js"></script>
+</body>
+</html>

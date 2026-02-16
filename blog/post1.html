@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Getting Started with React Hooks - Geoffrey Mutisya</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../assets/blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">GM</div>
+                <span>Geoffrey Mutisya</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blog-container">
+        <a href="index.html" class="back-to-blog">← Back to Blog</a>
+        
+        <article>
+            <div class="blog-meta">
+                <span>📅 March 15, 2024</span>
+                <span>📖 5 min read</span>
+            </div>
+            
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Getting Started with React Hooks: A Practical Guide
+            </h1>
+            
+            <div class="blog-tags" style="margin-bottom: 2rem;">
+                <span class="blog-tag">React</span>
+                <span class="blog-tag">JavaScript</span>
+                <span class="blog-tag">Web Development</span>
+            </div>
+            
+            <div class="post-content">
+                <p>React Hooks revolutionized how we write React components. They allow us to use state and other React features without writing classes. In this guide, we'll explore the most important hooks with practical examples.</p>
+                
+                <h2>useState: Managing Component State</h2>
+                <p>The useState hook lets you add state to functional components:</p>
+                
+                <pre><code>import React, { useState } from 'react';
+
+function Counter() {
+    const [count, setCount] = useState(0);
+    
+    return (
+        &lt;div&gt;
+            &lt;p&gt;You clicked {count} times&lt;/p&gt;
+            &lt;button onClick={() => setCount(count + 1)}&gt;
+                Click me
+            &lt;/button&gt;
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+                <h2>useEffect: Side Effects in Components</h2>
+                <p>useEffect handles side effects like data fetching, subscriptions, or manually changing the DOM:</p>
+                
+                <pre><code>import React, { useState, useEffect } from 'react';
+
+function UserProfile({ userId }) {
+    const [user, setUser] = useState(null);
+    
+    useEffect(() => {
+        fetch(`/api/users/${userId}`)
+            .then(response => response.json())
+            .then(data => setUser(data));
+    }, [userId]); // Only re-run when userId changes
+    
+    return (
+        &lt;div&gt;
+            {user ? (
+                &lt;h1&gt;{user.name}&lt;/h1&gt;
+            ) : (
+                &lt;p&gt;Loading...&lt;/p&gt;
+            )}
+        &lt;/div&gt;
+    );
+}</code></pre>
+
+                <h2>Custom Hooks: Reusing Logic</h2>
+                <p>You can create custom hooks to reuse stateful logic:</p>
+                
+                <pre><code>import { useState, useEffect } from 'react';
+
+function useLocalStorage(key, initialValue) {
+    const [storedValue, setStoredValue] = useState(() => {
+        try {
+            const item = window.localStorage.getItem(key);
+            return item ? JSON.parse(item) : initialValue;
+        } catch (error) {
+            return initialValue;
+        }
+    });
+    
+    useEffect(() => {
+        window.localStorage.setItem(key, JSON.stringify(storedValue));
+    }, [key, storedValue]);
+    
+    return [storedValue, setStoredValue];
+}
+
+// Usage in component
+function App() {
+    const [name, setName] = useLocalStorage('name', 'John');
+    
+    return (
+        &lt;input
+            value={name}
+            onChange={e => setName(e.target.value)}
+        /&gt;
+    );
+}</code></pre>
+
+                <h2>Best Practices</h2>
+                <ul>
+                    <li><strong>Only call hooks at the top level</strong> - Don't call hooks inside loops, conditions, or nested functions</li>
+                    <li><strong>Only call hooks from React functions</strong> - Call them from React function components or custom hooks</li>
+                    <li><strong>Use the ESLint plugin</strong> - eslint-plugin-react-hooks helps enforce these rules</li>
+                    <li><strong>Keep hooks focused</strong> - Each hook should handle one specific concern</li>
+                </ul>
+                
+                <h2>Conclusion</h2>
+                <p>React Hooks provide a more direct API to React concepts you already know - props, state, context, refs, and lifecycle. They make code more reusable and easier to understand.</p>
+                
+                <p>Start with useState and useEffect, then explore useContext, useReducer, and custom hooks. Happy coding! 🚀</p>
+            </div>
+        </article>
+    </div>
+
+    <script src="../scripts/main.js"></script>
+</body>
+</html>

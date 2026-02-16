@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linux Command Line for Beginners - Geoffrey Mutisya</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../assets/blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">GM</div>
+                <span>Geoffrey Mutisya</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blog-container">
+        <a href="index.html" class="back-to-blog">← Back to Blog</a>
+        
+        <article>
+            <div class="blog-meta">
+                <span>📅 February 2025</span>
+                <span>📖 7 min read</span>
+            </div>
+            
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Linux Command Line Mastery: 20 Essential Commands
+            </h1>
+            
+            <div class="blog-tags" style="margin-bottom: 2rem;">
+                <span class="blog-tag">Linux</span>
+                <span class="blog-tag">DevOps</span>
+                <span class="blog-tag">Command Line</span>
+                <span class="blog-tag">Boot.dev</span>
+            </div>
+            
+            <div class="post-content">
+                <p>The Linux command line is a powerful tool that every developer should master. Whether you're deploying applications, managing servers, or automating tasks, knowing these essential commands will boost your productivity. As a Linux Certified professional from Boot.dev, I use these commands daily.</p>
+                
+                <h2>1. Navigation Commands</h2>
+                
+                <h3>pwd - Print Working Directory</h3>
+                <pre><code>$ pwd
+/home/geoffrey/projects</code></pre>
+                <p>Shows you exactly where you are in the filesystem. Essential for orientation.</p>
+                
+                <h3>ls - List Directory Contents</h3>
+                <pre><code>$ ls -la
+total 32
+drwxr-xr-x 5 geoffrey geoffrey 4096 Feb 15 10:30 .
+drwxr-xr-x 8 geoffrey geoffrey 4096 Feb 15 09:15 ..
+-rw-r--r-- 1 geoffrey geoffrey  234 Feb 15 10:30 index.html
+drwxr-xr-x 2 geoffrey geoffrey 4096 Feb 15 10:31 scripts</code></pre>
+                <p>The <code>-la</code> flags show all files (including hidden) in detailed format.</p>
+                
+                <h3>cd - Change Directory</h3>
+                <pre><code>$ cd /var/www/html
+$ cd ~          # Go to home directory
+$ cd ..         # Go up one level
+$ cd -          # Go to previous directory</code></pre>
+                
+                <h2>2. File Operations</h2>
+                
+                <h3>cp - Copy Files</h3>
+                <pre><code>$ cp file1.txt file2.txt
+$ cp -r folder1 folder2  # Recursive copy for directories</code></pre>
+                
+                <h3>mv - Move or Rename Files</h3>
+                <pre><code>$ mv oldname.txt newname.txt
+$ mv file.txt /path/to/destination/</code></pre>
+                
+                <h3>rm - Remove Files (Use with caution!)</h3>
+                <pre><code>$ rm file.txt
+$ rm -rf folder/  # Force remove directory and contents</code></pre>
+                
+                <h3>touch - Create Empty Files</h3>
+                <pre><code>$ touch newfile.txt
+$ touch file1.txt file2.txt file3.txt</code></pre>
+                
+                <h2>3. Viewing and Editing Files</h2>
+                
+                <h3>cat - Concatenate Files</h3>
+                <pre><code>$ cat file.txt          # View entire file
+$ cat file1.txt file2.txt > combined.txt</code></pre>
+                
+                <h3>less - View Files Page by Page</h3>
+                <pre><code>$ less largefile.log
+# Press 'q' to quit, space for next page</code></pre>
+                
+                <h3>head / tail - View Start/End of Files</h3>
+                <pre><code>$ head -n 20 file.txt    # First 20 lines
+$ tail -f logfile.log    # Follow log in real-time</code></pre>
+                
+                <h3>grep - Search Text</h3>
+                <pre><code>$ grep "error" logfile.log
+$ grep -r "function" ./src/  # Recursive search</code></pre>
+                
+                <h2>4. System Information</h2>
+                
+                <h3>ps - Process Status</h3>
+                <pre><code>$ ps aux | grep nginx    # Find nginx processes</code></pre>
+                
+                <h3>top / htop - System Monitor</h3>
+                <pre><code>$ top                    # Live system monitoring
+$ htop                   # Enhanced version (install first)</code></pre>
+                
+                <h3>df - Disk Free</h3>
+                <pre><code>$ df -h                  # Human-readable disk usage
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1        98G   45G   53G  46% /</code></pre>
+                
+                <h3>free - Memory Usage</h3>
+                <pre><code>$ free -h
+              total        used        free
+Mem:           15G         4.2G        10G
+Swap:          2.0G          0B        2.0G</code></pre>
+                
+                <h2>5. Permissions and Ownership</h2>
+                
+                <h3>chmod - Change File Permissions</h3>
+                <pre><code>$ chmod +x script.sh      # Make executable
+$ chmod 755 file.txt       # rwxr-xr-x permissions</code></pre>
+                
+                <h3>chown - Change Ownership</h3>
+                <pre><code>$ sudo chown geoffrey:www-data file.txt</code></pre>
+                
+                <h2>6. Networking Commands</h2>
+                
+                <h3>ping - Test Connectivity</h3>
+                <pre><code>$ ping google.com
+64 bytes from 142.250.185.46: icmp_seq=1 ttl=115 time=12.3 ms</code></pre>
+                
+                <h3>curl - Transfer Data</h3>
+                <pre><code>$ curl https://api.github.com/users/MutisyaGeoffrey
+$ curl -O https://example.com/file.zip  # Download file</code></pre>
+                
+                <h3>wget - Download Files</h3>
+                <pre><code>$ wget https://example.com/file.zip</code></pre>
+                
+                <h2>7. Process Management</h3>
+                
+                <h3>kill - Terminate Processes</h3>
+                <pre><code>$ kill 1234                # Kill process by PID
+$ kill -9 1234             # Force kill</code></pre>
+                
+                <h3>nohup - Run Process in Background</h3>
+                <pre><code>$ nohup long-running-script.sh &</code></pre>
+                
+                <h2>8. Archives and Compression</h2>
+                
+                <h3>tar - Archive Files</h3>
+                <pre><code>$ tar -czvf archive.tar.gz folder/    # Create archive
+$ tar -xzvf archive.tar.gz             # Extract archive</code></pre>
+                
+                <h3>zip/unzip - Zip Files</h3>
+                <pre><code>$ zip -r archive.zip folder/
+$ unzip archive.zip</code></pre>
+                
+                <h2>Pro Tips for Beginners</h2>
+                
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h3 style="color: var(--text-primary);">💡 Tab Completion</h3>
+                    <p>Press <code>Tab</code> to auto-complete commands and file paths. Saves time and prevents typos!</p>
+                </div>
+                
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h3 style="color: var(--text-primary);">💡 Command History</h3>
+                    <p>Press <code>↑</code> and <code>↓</code> to navigate previous commands. Type <code>history</code> to see all.</p>
+                </div>
+                
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h3 style="color: var(--text-primary);">💡 Man Pages</h3>
+                    <p>Type <code>man command</code> to see the manual for any command. Example: <code>man ls</code></p>
+                </div>
+                
+                <h2>Practice Exercise</h2>
+                <p>Create a simple script that combines some of these commands:</p>
+                
+                <pre><code>#!/bin/bash
+# system_info.sh - Display system information
+
+echo "=== System Information ==="
+echo "Hostname: $(hostname)"
+echo "Uptime: $(uptime)"
+echo "Current User: $(whoami)"
+echo "Disk Usage:"
+df -h
+echo "Memory Usage:"
+free -h</code></pre>
+                
+                <h2>Conclusion</h2>
+                <p>Mastering these Linux commands will make you more efficient and open doors to DevOps and cloud computing roles. Practice them daily, and soon they'll become second nature. As I learned through my Linux certification at Boot.dev, the command line is your best friend in the development world.</p>
+                
+                <p>Want to learn more? Check out my other posts or reach out with questions. Happy hacking! 🐧</p>
+            </div>
+        </article>
+    </div>
+
+    <script src="../scripts/main.js"></script>
+</body>
+</html>

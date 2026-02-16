@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geoffrey Mutisya - Resume</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f3f4f6;
+            padding: 2rem;
+            line-height: 1.5;
+            color: #111827;
+        }
+        
+        .resume-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1e40af, #3730a3);
+            color: white;
+            padding: 2.5rem;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .header h3 {
+            font-weight: 400;
+            opacity: 0.95;
+            font-size: 1.1rem;
+        }
+        
+        .contact-info {
+            background: rgba(255,255,255,0.15);
+            padding: 1.2rem 1.8rem;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .contact-info p {
+            margin: 0.3rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .download-btn {
+            background: white;
+            color: #1e40af;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .download-btn:hover {
+            background: transparent;
+            color: white;
+            border-color: white;
+            transform: translateY(-2px);
+        }
+        
+        .main-content {
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2.5rem;
+        }
+        
+        .sidebar {
+            background: #f8fafc;
+            padding: 1.8rem;
+            border-radius: 16px;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e40af;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #e5e7eb;
+        }
+        
+        .contact-list {
+            list-style: none;
+        }
+        
+        .contact-list li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+        }
+        
+        .contact-list svg {
+            width: 18px;
+            height: 18px;
+            fill: #1e40af;
+            flex-shrink: 0;
+        }
+        
+        .skill-section {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-section h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 0.8rem;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        
+        .skill-tag {
+            background: white;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            border: 1px solid #d1d5db;
+            color: #1f2937;
+            font-weight: 500;
+        }
+        
+        .cert-item {
+            margin-bottom: 1.2rem;
+            padding-left: 0.5rem;
+            border-left: 3px solid #1e40af;
+        }
+        
+        .cert-item h4 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+            color: #111827;
+        }
+        
+        .cert-item p {
+            font-size: 0.85rem;
+            color: #4b5563;
+        }
+        
+        .education-item {
+            margin-bottom: 1.2rem;
+            padding-left: 0.5rem;
+            border-left: 3px solid #059669;
+        }
+        
+        .education-item h4 {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.2rem;
+        }
+        
+        .education-item .school {
+            color: #059669;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        
+        .education-item .date {
+            color: #6b7280;
+            font-size: 0.8rem;
+            margin-top: 0.2rem;
+        }
+        
+        .experience-item {
+            margin-bottom: 2rem;
+        }
+        
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            margin-bottom: 0.5rem;
+        }
+        
+        .experience-header h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        
+        .company {
+            color: #1e40af;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin: 0.2rem 0;
+        }
+        
+        .date {
+            color: #6b7280;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: #f3f4f6;
+            padding: 0.2rem 0.8rem;
+            border-radius: 50px;
+        }
+        
+        .experience-item ul {
+            list-style: none;
+            margin-top: 0.8rem;
+        }
+        
+        .experience-item li {
+            font-size: 0.9rem;
+            color: #374151;
+            margin-bottom: 0.6rem;
+            padding-left: 1.2rem;
+            position: relative;
+            line-height: 1.5;
+        }
+        
+        .experience-item li::before {
+            content: "▹";
+            color: #1e40af;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        
+        .achievement-badge {
+            display: inline-block;
+            background: #059669;
+            color: white;
+            font-size: 0.7rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            margin-left: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .project-item {
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-item h4 {
+            font-weight: 600;
+            font-size: 1rem;
+            color: #111827;
+            margin-bottom: 0.3rem;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin: 0.5rem 0;
+        }
+        
+        .project-tech span {
+            background: #e5e7eb;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #374151;
+        }
+        
+        .project-stats {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+            color: #059669;
+            font-weight: 600;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .download-btn {
+                display: none;
+            }
+            .resume-container {
+                box-shadow: none;
+                border-radius: 0;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="resume-container">
+        <div class="header">
+            <div class="header-content">
+                <div>
+                    <h1>GEOFFREY MUTISYA</h1>
+                    <h3>Full Stack Developer | Linux Professional | Cisco Certified</h3>
+                </div>
+                <div class="contact-info">
+                    <p>📞 +254 768 439 744</p>
+                    <p>✉️ geoffrey.n.mutisya@email.com</p>
+                    <p>📍 Nairobi, Kenya</p>
+                </div>
+            </div>
+            <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                <a href="#" onclick="window.print(); return false;" class="download-btn">
+                    📥 Download PDF
+                </a>
+                <a href="https://github.com/MutisyaGeoffrey" target="_blank" class="download-btn" style="background: transparent; color: white; border-color: white;">
+                    🔗 GitHub Profile
+                </a>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <!-- Contact -->
+                <div class="section">
+                    <h2 class="section-title">Contact</h2>
+                    <ul class="contact-list">
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2z"/></svg>
+                            geoffrey.n.mutisya@email.com
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M22 16.92v3a1.999 1.999 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8 10a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.574 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                            +254 768 439 744
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/></svg>
+                            Nairobi, Kenya
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Skills -->
+                <div class="section">
+                    <h2 class="section-title">Technical Skills</h2>
+                    
+                    <div class="skill-section">
+                        <h4>Frontend</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">React.js</span>
+                            <span class="skill-tag">JavaScript (ES6+)</span>
+                            <span class="skill-tag">TypeScript</span>
+                            <span class="skill-tag">HTML5</span>
+                            <span class="skill-tag">CSS3</span>
+                            <span class="skill-tag">Tailwind</span>
+                            <span class="skill-tag">Bootstrap</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Backend & Databases</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Node.js</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">REST APIs</span>
+                            <span class="skill-tag">MongoDB</span>
+                            <span class="skill-tag">PostgreSQL</span>
+                            <span class="skill-tag">MySQL</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>DevOps & Version Control</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Git</span>
+                            <span class="skill-tag">GitHub</span>
+                            <span class="skill-tag">GitHub Actions</span>
+                            <span class="skill-tag">Docker</span>
+                            <span class="skill-tag">CI/CD</span>
+                            <span class="skill-tag">Vercel</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Networking & Systems</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Linux/Unix</span>
+                            <span class="skill-tag">Bash Scripting</span>
+                            <span class="skill-tag">Cisco CCNA</span>
+                            <span class="skill-tag">TCP/IP</span>
+                            <span class="skill-tag">Network Security</span>
+                            <span class="skill-tag">Routing/Switching</span>
+                        </div>
+                    </div>
+                    
+                    <div class="skill-section">
+                        <h4>Professional</h4>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Problem Solving</span>
+                            <span class="skill-tag">Technical Support</span>
+                            <span class="skill-tag">Team Leadership</span>
+                            <span class="skill-tag">Client Communication</span>
+                            <span class="skill-tag">Agile/Scrum</span>
+                            <span class="skill-tag">Documentation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Certifications -->
+                <div class="section">
+                    <h2 class="section-title">Certifications</h2>
+                    
+                    <div class="cert-item">
+                        <h4>ALX Frontend Developer <span class="achievement-badge">2025</span></h4>
+                        <p>ALX Africa · Professional Certificate in Frontend Development</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h4>Cisco CCNA 1,2,3 <span class="achievement-badge">2024</span></h4>
+                        <p>Cisco Academy · Graduated with Distinction</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h4>Linux Professional <span class="achievement-badge">2025</span></h4>
+                        <p>Boot.dev · Linux System Administration & Command Line</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h4>Git & GitHub <span class="achievement-badge">2025</span></h4>
+                        <p>Boot.dev · Version Control & Collaboration</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h4>React Developer <span class="achievement-badge">2025</span></h4>
+                        <p>Meta · Professional Certificate</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h4>JavaScript Algorithms <span class="achievement-badge">2024</span></h4>
+                        <p>FreeCodeCamp · Data Structures & Algorithms</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h4>Responsive Web Design <span class="achievement-badge">2024</span></h4>
+                        <p>FreeCodeCamp · HTML5, CSS3, Flexbox, Grid</p>
+                    </div>
+                    
+                    <div class="cert-item">
+                        <h4>Advanced Computer Applications <span class="achievement-badge">2022</span></h4>
+                        <p>Sombeza Computer College · IT Fundamentals</p>
+                    </div>
+                </div>
+                
+                <!-- Languages -->
+                <div class="section">
+                    <h2 class="section-title">Languages</h2>
+                    <div class="cert-item">
+                        <h4>English</h4>
+                        <p>Professional Working Proficiency · IELTS 7.5</p>
+                    </div>
+                    <div class="cert-item">
+                        <h4>Swahili</h4>
+                        <p>Native · Business Fluency</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="main">
+                <!-- Professional Summary - ATS Optimized -->
+                <div class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <p style="color: #374151; line-height: 1.6; font-size: 0.95rem;">
+                        ALX-Certified Frontend Developer with 3+ years of combined experience in web development, 
+                        networking (Cisco CCNA), and Linux systems. JKUAT Business IT graduate with a proven track 
+                        record of delivering <strong>60% efficiency improvements</strong> through automation and 
+                        building scalable web applications. Passionate about solving complex technical challenges 
+                        and creating user-centric digital experiences. 8 industry certifications including ALX, 
+                        Cisco, and Linux credentials.
+                    </p>
+                </div>
+                
+                <!-- Experience with Quantifiable Achievements -->
+                <div class="section">
+                    <h2 class="section-title">Work Experience</h2>
+                    
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3>Frontend Developer</h3>
+                            <span class="date">2024 - 2025</span>
+                        </div>
+                        <div class="company">ALX Africa · Intensive Program</div>
+                        <ul>
+                            <li>Developed <strong>5+ full-stack applications</strong> using React, Node.js, and MongoDB</li>
+                            <li>Implemented responsive designs achieving <strong>98% Lighthouse performance scores</strong></li>
+                            <li>Collaborated in agile teams using Git/GitHub workflow with <strong>200+ commits</strong></li>
+                            <li>Graduated with ALX Frontend Developer Certification (Top 15% of cohort)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3>Software Development Intern</h3>
+                            <span class="date">2023 - 2024</span>
+                        </div>
+                        <div class="company">Tech Solutions Inc. · Nairobi</div>
+                        <ul>
+                            <li>Created Python automation scripts reducing <strong>manual workload by 60%</strong> (saved 15+ hours/week)</li>
+                            <li>Built internal tools using Flask and JavaScript serving <strong>50+ employees daily</strong></li>
+                            <li>Conducted training sessions for <strong>20+ staff members</strong> on automation tools</li>
+                            <li>Maintained and optimized legacy codebases improving <strong>response time by 40%</strong></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="experience-item">
+                        <div class="experience-header">
+                            <h3>Freelance IT Consultant</h3>
+                            <span class="date">2022 - Present</span>
+                        </div>
+                        <div class="company">Self-Employed · Nairobi Region</div>
+                        <ul>
+                            <li>Network setup and configuration for <strong>15+ small businesses</strong> (0 security incidents)</li>
+                            <li>Linux server administration for <strong>10+ clients</strong> with 99.9% uptime</li>
+                            <li>Custom web development for <strong>8 local businesses</strong> generating 30% revenue increase</li>
+                            <li>Technical support with <strong>95% client satisfaction rate</strong></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Education with Git/GitHub added -->
+                <div class="section">
+                    <h2 class="section-title">Education</h2>
+                    
+                    <div class="education-item">
+                        <h4>Bachelor of Business Information Technology</h4>
+                        <div class="school">Jomo Kenyatta University of Agriculture and Technology (JKUAT)</div>
+                        <div class="date">2020 - 2023 · Graduated</div>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">Specialization: Software Development & Business Systems</p>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h4>ALX Frontend Development</h4>
+                        <div class="school">ALX Africa · Professional Certificate</div>
+                        <div class="date">2024 - 2025 · Graduated</div>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">React, JavaScript, Modern Web Technologies</p>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h4>Linux System Administration</h4>
+                        <div class="school">Boot.dev · Professional Certificate</div>
+                        <div class="date">2025 · Graduated</div>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">Linux Command Line, Bash Scripting, System Administration</p>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h4>Git & GitHub Certification</h4>
+                        <div class="school">Boot.dev · Professional Certificate</div>
+                        <div class="date">2025 · Graduated</div>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">Version Control, Branching Strategies, Collaboration Workflows</p>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h4>Cisco Networking Academy</h4>
+                        <div class="school">CCNA 1, 2, 3 · Graduated with Distinction</div>
+                        <div class="date">2023 - 2024</div>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">TCP/IP, Routing & Switching, Network Security</p>
+                    </div>
+                    
+                    <div class="education-item">
+                        <h4>Advanced Computer Learning</h4>
+                        <div class="school">Sombeza Computer College</div>
+                        <div class="date">2022 · Completed</div>
+                        <p style="font-size: 0.85rem; color: #4b5563; margin-top: 0.3rem;">Computer Applications, IT Fundamentals, Office Suite</p>
+                    </div>
+                </div>
+                
+                <!-- Featured Projects -->
+                <div class="section">
+                    <h2 class="section-title">Featured Projects</h2>
+                    
+                    <div class="project-item">
+                        <h4>Enterprise Dashboard System</h4>
+                        <div class="project-tech">
+                            <span>React</span>
+                            <span>Node.js</span>
+                            <span>MongoDB</span>
+                            <span>Chart.js</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #374151;">Real-time data visualization platform for logistics company tracking 500+ daily shipments. Implemented role-based access control and JWT authentication.</p>
+                        <div class="project-stats">
+                            <span>📊 45% efficiency gain</span>
+                            <span>👥 500+ daily users</span>
+                            <span>⚡ 99.9% uptime</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Network Monitoring Suite</h4>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Flask</span>
+                            <span>SNMP</span>
+                            <span>Linux</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #374151;">24/7 network monitoring tool tracking 50+ devices with real-time alerts. Web interface for configuration and reporting.</p>
+                        <div class="project-stats">
+                            <span>⏰ 24/7 monitoring</span>
+                            <span>🔔 Real-time alerts</span>
+                            <span>📈 100% visibility</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>IT Support Automation Scripts</h4>
+                        <div class="project-tech">
+                            <span>Python</span>
+                            <span>Bash</span>
+                            <span>Linux</span>
+                            <span>Cron</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #374151;">12+ automation scripts for user provisioning, log analysis, backup automation, and system health monitoring.</p>
+                        <div class="project-stats">
+                            <span>⏱️ 65% time saved</span>
+                            <span>📝 12+ scripts</span>
+                            <span>🤖 Fully automated</span>
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <h4>Portfolio & Blog Platform</h4>
+                        <div class="project-tech">
+                            <span>HTML5</span>
+                            <span>CSS3</span>
+                            <span>JavaScript</span>
+                            <span>Vercel</span>
+                        </div>
+                        <p style="font-size: 0.9rem; color: #374151;">Custom-built portfolio with integrated blog, contact form, and responsive design. Deployed on Vercel with CI/CD pipeline.</p>
+                        <div class="project-stats">
+                            <span>📱 100% responsive</span>
+                            <span>⚡ 98% Lighthouse</span>
+                            <span>🌐 Live at geoffrey.dev</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Key Achievements -->
+                <div class="section">
+                    <h2 class="section-title">Key Achievements</h2>
+                    <ul style="list-style: none; margin-top: 0.5rem;">
+                        <li style="margin-bottom: 0.5rem; font-size: 0.9rem; display: flex; gap: 0.5rem;">
+                            <span style="color: #059669;">🏆</span>
+                            <span>Graduated Cisco CCNA 1,2,3 with Distinction (Top 10% of class)</span>
+                        </li>
+                        <li style="margin-bottom: 0.5rem; font-size: 0.9rem; display: flex; gap: 0.5rem;">
+                            <span style="color: #059669;">🏆</span>
+                            <span>Completed ALX Frontend Development in Top 15% of 500+ students</span>
+                        </li>
+                        <li style="margin-bottom: 0.5rem; font-size: 0.9rem; display: flex; gap: 0.5rem;">
+                            <span style="color: #059669;">🏆</span>
+                            <span>8 Professional Certifications in 2 years (ALX, Cisco, Linux, Git, Meta)</span>
+                        </li>
+                        <li style="margin-bottom: 0.5rem; font-size: 0.9rem; display: flex; gap: 0.5rem;">
+                            <span style="color: #059669;">🏆</span>
+                            <span>Delivered 60% efficiency improvement through automation at Tech Solutions Inc.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Footer with Links -->
+        <div style="padding: 1.5rem 2.5rem; border-top: 1px solid #e5e7eb; background: #f9fafb; text-align: center;">
+            <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;">
+                <a href="https://github.com/MutisyaGeoffrey" target="_blank" style="color: #374151; text-decoration: none; display: flex; align-items: center; gap: 0.3rem;">🔗 GitHub: MutisyaGeoffrey</a>
+                <a href="https://www.linkedin.com/in/geoffrey-mutisya" target="_blank" style="color: #374151; text-decoration: none; display: flex; align-items: center; gap: 0.3rem;">🔗 LinkedIn: geoffrey-mutisya</a>
+                <a href="https://x.com/Mutisya_Jeff" target="_blank" style="color: #374151; text-decoration: none; display: flex; align-items: center; gap: 0.3rem;">🔗 X: @Mutisya_Jeff</a>
+            </div>
+            <p style="color: #6b7280; font-size: 0.8rem; margin-top: 1rem;">© 2026 Geoffrey Mutisya · Updated: February 2026</p>
+        </div>
+    </div>
+    
+    <script>
+        // Add print functionality
+        window.onload = function() {
+            console.log("Resume loaded - ready for download");
+        };
+    </script>
+</body>
+</html>

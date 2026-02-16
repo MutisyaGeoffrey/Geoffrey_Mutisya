@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Network Basics for Developers - Geoffrey Mutisya</title>
+    <link rel="stylesheet" href="../styles/main.css">
+    <link rel="stylesheet" href="../assets/blog.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">GM</div>
+                <span>Geoffrey Mutisya</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../index.html#projects">Projects</a></li>
+                <li><a href="index.html">Blog</a></li>
+                <li><a href="../index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="blog-container">
+        <a href="index.html" class="back-to-blog">← Back to Blog</a>
+        
+        <article>
+            <div class="blog-meta">
+                <span>📅 January 2024</span>
+                <span>📖 8 min read</span>
+            </div>
+            
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem; background: linear-gradient(135deg, #6366f1, #8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Network Basics Every Developer Should Know
+            </h1>
+            
+            <div class="blog-tags" style="margin-bottom: 2rem;">
+                <span class="blog-tag">Networking</span>
+                <span class="blog-tag">Cisco</span>
+                <span class="blog-tag">TCP/IP</span>
+                <span class="blog-tag">CCNA</span>
+            </div>
+            
+            <div class="post-content">
+                <p>As a Cisco Academy graduate with CCNA 1,2,3 certification, I've learned that understanding networking is crucial for every developer. Whether you're debugging API calls, deploying applications, or working with cloud services, networking knowledge makes you a better engineer.</p>
+                
+                <h2>The OSI Model: The Foundation</h2>
+                <p>The OSI (Open Systems Interconnection) model has 7 layers. Here's a simple way to remember them:</p>
+                
+                <div class="skill-category" style="padding: 1rem; margin: 1rem 0;">
+                    <p><strong>Please Do Not Throw Sausage Pizza Away</strong></p>
+                    <ol>
+                        <li><strong>Physical</strong> - Cables, switches, electrical signals</li>
+                        <li><strong>Data Link</strong> - MAC addresses, Ethernet, switches</li>
+                        <li><strong>Network</strong> - IP addresses, routing (where we work!)</li>
+                        <li><strong>Transport</strong> - TCP/UDP, ports</li>
+                        <li><strong>Session</strong> - Session management</li>
+                        <li><strong>Presentation</strong> - Encryption, compression</li>
+                        <li><strong>Application</strong> - HTTP, FTP, SMTP (where developers live)</li>
+                    </ol>
+                </div>
+                
+                <h2>TCP/IP Suite: The Internet's Language</h2>
+                
+                <h3>TCP vs UDP: What's the Difference?</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0;">
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: #6366f1;">TCP (Transmission Control Protocol)</h4>
+                        <ul style="color: var(--text-secondary);">
+                            <li>✅ Reliable - guarantees delivery</li>
+                            <li>✅ Ordered - packets arrive in order</li>
+                            <li>✅ Error-checked</li>
+                            <li>❌ Slower due to overhead</li>
+                            <li>📌 Used for: HTTP, HTTPS, Email, FTP</li>
+                        </ul>
+                    </div>
+                    <div class="skill-category" style="padding: 1rem;">
+                        <h4 style="color: #10b981;">UDP (User Datagram Protocol)</h4>
+                        <ul style="color: var(--text-secondary);">
+                            <li>✅ Fast - no connection setup</li>
+                            <li>✅ Low latency</li>
+                            <li>❌ No guarantee of delivery</li>
+                            <li>❌ No ordering</li>
+                            <li>📌 Used for: DNS, Video streaming, Gaming, VoIP</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <h2>IP Addresses and Subnetting</h2>
+                
+                <h3>IPv4 Address Structure</h3>
+                <pre><code>192.168.1.1
+├── 192.168.1   → Network portion
+└── .1          → Host portion</code></pre>
+                
+                <h3>Common IP Classes</h3>
+                <pre><code>Class A: 1.0.0.0 to 126.255.255.255 (Large networks)
+Class B: 128.0.0.0 to 191.255.255.255 (Medium networks)  
+Class C: 192.0.0.0 to 223.255.255.255 (Small networks)
+
+Private IP Ranges (for internal use):
+- 10.0.0.0 to 10.255.255.255
+- 172.16.0.0 to 172.31.255.255
+- 192.168.0.0 to 192.168.255.255</code></pre>
+                
+                <h3>CIDR Notation</h3>
+                <pre><code>192.168.1.0/24
+           └─ 24 bits for network, 8 bits for hosts
+           Supports 254 hosts (2^8 - 2)</code></pre>
+                
+                <h2>Ports You Must Know</h2>
+                <table style="width: 100%; border-collapse: collapse; margin: 1.5rem 0;">
+                    <tr style="background: var(--bg-card);">
+                        <th style="padding: 0.8rem; text-align: left; border: 1px solid var(--border);">Port</th>
+                        <th style="padding: 0.8rem; text-align: left; border: 1px solid var(--border);">Protocol</th>
+                        <th style="padding: 0.8rem; text-align: left; border: 1px solid var(--border);">Usage</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">20, 21</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">FTP</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">File Transfer</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">22</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">SSH</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Secure Shell</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">25</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">SMTP</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Email sending</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">53</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">DNS</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Domain Name System</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">80</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">HTTP</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Web traffic</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">443</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">HTTPS</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Secure web traffic</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">3306</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">MySQL</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Database</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">5432</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">PostgreSQL</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Database</td>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">27017</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">MongoDB</td>
+                        <td style="padding: 0.5rem; border: 1px solid var(--border);">Database</td>
+                    </tr>
+                </table>
+                
+                <h2>DNS: The Internet's Phonebook</h2>
+                <p>When you type google.com, here's what happens:</p>
+                <pre><code>1. Browser checks local DNS cache
+2. Checks hosts file (/etc/hosts)
+3. Queries DNS resolver (usually your ISP)
+4. Resolver queries root DNS servers
+5. Root directs to .com TLD servers
+6. TLD servers direct to google.com's authoritative servers
+7. Authoritative servers return IP address (142.250.185.46)
+8. Browser connects to that IP</code></pre>
+                
+                <h2>HTTP Methods and Status Codes</h2>
+                
+                <h3>Common HTTP Methods:</h3>
+                <ul>
+                    <li><strong>GET</strong> - Retrieve data (safe, idempotent)</li>
+                    <li><strong>POST</strong> - Create new resource</li>
+                    <li><strong>PUT</strong> - Update entire resource</li>
+                    <li><strong>PATCH</strong> - Partial update</li>
+                    <li><strong>DELETE</strong> - Remove resource</li>
+                </ul>
+                
+                <h3>HTTP Status Code Families:</h3>
+                <pre><code>1xx: Informational (100-199)
+2xx: Success (200-299) ✓
+3xx: Redirection (300-399) 🔄
+4xx: Client Error (400-499) ❌
+5xx: Server Error (500-599) 💥</code></pre>
+                
+                <h3>Essential Status Codes:</h3>
+                <ul>
+                    <li><strong>200 OK</strong> - Everything worked</li>
+                    <li><strong>201 Created</strong> - Resource created</li>
+                    <li><strong>301 Moved Permanently</strong> - Redirect</li>
+                    <li><strong>400 Bad Request</strong> - Client messed up</li>
+                    <li><strong>401 Unauthorized</strong> - Authentication needed</li>
+                    <li><strong>403 Forbidden</strong> - No permission</li>
+                    <li><strong>404 Not Found</strong> - Resource doesn't exist</li>
+                    <li><strong>429 Too Many Requests</strong> - Rate limited</li>
+                    <li><strong>500 Internal Server Error</strong> - Server crashed</li>
+                </ul>
+                
+                <h2>Practical Networking Commands</h2>
+                
+                <pre><code># Check connectivity
+ping google.com
+
+# Trace route to destination
+traceroute google.com (Linux/Mac)
+tracert google.com (Windows)
+
+# Check DNS resolution
+nslookup google.com
+dig google.com
+
+# View network connections
+netstat -an
+ss -tuln (Linux)
+
+# Capture packets (requires admin)
+tcpdump -i eth0 port 80
+
+# Test port connectivity
+telnet google.com 80
+nc -zv google.com 80</code></pre>
+                
+                <h2>Common Networking Scenarios</h2>
+                
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h3 style="color: var(--text-primary);">Scenario 1: "My website is slow"</h3>
+                    <ol style="color: var(--text-secondary);">
+                        <li>Check ping to server (network latency)</li>
+                        <li>Check traceroute (routing issues)</li>
+                        <li>Check DNS resolution time</li>
+                        <li>Check server resources (CPU, memory)</li>
+                        <li>Check database connection</li>
+                    </ol>
+                </div>
+                
+                <div class="skill-category" style="padding: 1.5rem; margin: 1.5rem 0;">
+                    <h3 style="color: var(--text-primary);">Scenario 2: "Can't connect to database"</h3>
+                    <ol style="color: var(--text-secondary);">
+                        <li>Is the database server running? (ps aux | grep mysql)</li>
+                        <li>Is the port open? (nc -zv dbserver 3306)</li>
+                        <li>Firewall rules? (iptables -L)</li>
+                        <li>Correct credentials? (test locally)</li>
+                        <li>Connection string correct? (check config)</li>
+                    </ol>
+                </div>
+                
+                <h2>Conclusion</h2>
+                <p>Networking doesn't have to be intimidating. Start with these basics, practice with tools like Wireshark, and gradually dive deeper. As a Cisco-certified developer, I can tell you that networking knowledge separates good developers from great ones.</p>
+                
+                <p>Remember: Every time you browse the web, send an email, or deploy an app, you're using these concepts. Master them, and you'll debug faster, build better systems, and understand the internet at a deeper level. 🌐</p>
+            </div>
+        </article>
+    </div>
+
+    <script src="../scripts/main.js"></script>
+</body>
+</html>
